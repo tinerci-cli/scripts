@@ -1,14 +1,14 @@
 #!/bin/sh
-sink="$(pactl info | grep Sink)"
-if [ "$sink" = "Default Sink: alsa_output.pci-0000_05_00.1.hdmi-stereo-extra4" ]
+sink="$(pactl get-default-sink)"
+if [ "$sink" = "alsa_output.pci-0000_05_00.1.hdmi-stereo-extra4" ]
 then
   echo "$sink"
   pactl set-default-sink alsa_output.pci-0000_0c_00.4.analog-stereo
-  notify-send "Audioausgabe auf Kopfhörer gewechselt"
+  notify-send -t 3 "Audioausgabe auf Kopfhörer gewechselt"
   # aplay ~/.local/share/confirm_sound.wav
 else
   echo "$sink"
   pactl set-default-sink alsa_output.pci-0000_05_00.1.hdmi-stereo-extra4
-  notify-send "Audioausgabe auf Lautsprecher gewechselt"
+  notify-send -t 3 "Audioausgabe auf Lautsprecher gewechselt"
   # aplay ~/.local/share/confirm_sound.wav
 fi
