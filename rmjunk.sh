@@ -8,5 +8,7 @@ do
 /bin/rm -rf "$HOME"/.pki;
 # /bin/rm -rf "$HOME"/.java;
 /bin/rm -rf "$HOME"/.sudo_as_admin_successful;
+/bin/rm -rf $HOME/.{icons,themes}
+/bin/rm -rf $HOME/thunderbird
 /bin/sleep 4;
 done
